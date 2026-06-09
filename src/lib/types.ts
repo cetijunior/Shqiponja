@@ -80,6 +80,21 @@ export interface CalendarEvent {
   featured: boolean;
 }
 
+export interface Submission {
+  _id: string;
+  figureName: string;
+  figureTitle: string;
+  category: Category;
+  actionTitle: string;
+  actionDescription: string;
+  impact: ImpactType;
+  source: string;
+  submitterEmail: string;
+  status: 'pending' | 'approved' | 'rejected';
+  createdAt: string;
+  updatedAt: string;
+}
+
 export const CATEGORIES: { id: Category; label: string; icon: string }[] = [
   { id: "politician",  label: "Politikanë",          icon: "🏛️" },
   { id: "businessman", label: "Biznesmen",            icon: "💼" },

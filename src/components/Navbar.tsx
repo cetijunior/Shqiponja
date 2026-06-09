@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: '/investments', label: 'Investimet' },
   { href: '/figures',     label: 'Figurat'    },
   { href: '/events',      label: 'Ngjarjet'   },
+  { href: '/reports',     label: 'Raporte'    },
   { href: '/submit',      label: 'Raporto'    },
   { href: '/about',       label: 'Rreth'      },
 ];
