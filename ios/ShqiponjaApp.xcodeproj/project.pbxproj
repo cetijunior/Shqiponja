@@ -1,0 +1,343 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA000002 /* ShqiponjaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000001 /* ShqiponjaApp.swift */; };
+		AA000004 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000003 /* ContentView.swift */; };
+		AA000006 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000005 /* Theme.swift */; };
+		AA000008 /* Investment.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000007 /* Investment.swift */; };
+		AA000010 /* PublicFigure.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000009 /* PublicFigure.swift */; };
+		AA000012 /* Event.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000011 /* Event.swift */; };
+		AA000014 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000013 /* Components.swift */; };
+		AA000016 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000015 /* HomeView.swift */; };
+		AA000018 /* InvestmentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000017 /* InvestmentsView.swift */; };
+		AA000020 /* FiguresView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000019 /* FiguresView.swift */; };
+		AA000022 /* EventsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000021 /* EventsView.swift */; };
+		AA000024 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000023 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AA000001 /* ShqiponjaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShqiponjaApp.swift; sourceTree = "<group>"; };
+		AA000003 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AA000005 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		AA000007 /* Investment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Investment.swift; sourceTree = "<group>"; };
+		AA000009 /* PublicFigure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicFigure.swift; sourceTree = "<group>"; };
+		AA000011 /* Event.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Event.swift; sourceTree = "<group>"; };
+		AA000013 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		AA000015 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		AA000017 /* InvestmentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InvestmentsView.swift; sourceTree = "<group>"; };
+		AA000019 /* FiguresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FiguresView.swift; sourceTree = "<group>"; };
+		AA000021 /* EventsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventsView.swift; sourceTree = "<group>"; };
+		AA000023 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA000025 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AAPROD001 /* ShqiponjaApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShqiponjaApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AABUILD03 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AAGROUP00 /* ShqiponjaApp */ = {
+			isa = PBXGroup;
+			children = (
+				AA000001 /* ShqiponjaApp.swift */,
+				AA000003 /* ContentView.swift */,
+				AA000005 /* Theme.swift */,
+				AAGROUP01 /* Models */,
+				AAGROUP02 /* Views */,
+				AA000023 /* Assets.xcassets */,
+				AA000025 /* Info.plist */,
+			);
+			path = ShqiponjaApp;
+			sourceTree = "<group>";
+		};
+		AAGROUP01 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AA000007 /* Investment.swift */,
+				AA000009 /* PublicFigure.swift */,
+				AA000011 /* Event.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AAGROUP02 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AAGROUP03 /* Shared */,
+				AAGROUP04 /* Home */,
+				AAGROUP05 /* Investments */,
+				AAGROUP06 /* Figures */,
+				AAGROUP07 /* Events */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AAGROUP03 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				AA000013 /* Components.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		AAGROUP04 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				AA000015 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		AAGROUP05 /* Investments */ = {
+			isa = PBXGroup;
+			children = (
+				AA000017 /* InvestmentsView.swift */,
+			);
+			path = Investments;
+			sourceTree = "<group>";
+		};
+		AAGROUP06 /* Figures */ = {
+			isa = PBXGroup;
+			children = (
+				AA000019 /* FiguresView.swift */,
+			);
+			path = Figures;
+			sourceTree = "<group>";
+		};
+		AAGROUP07 /* Events */ = {
+			isa = PBXGroup;
+			children = (
+				AA000021 /* EventsView.swift */,
+			);
+			path = Events;
+			sourceTree = "<group>";
+		};
+		AAROOT000 = {
+			isa = PBXGroup;
+			children = (
+				AAGROUP00 /* ShqiponjaApp */,
+				AAPRODGRP /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AAPRODGRP /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AAPROD001 /* ShqiponjaApp.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AATARGET1 /* ShqiponjaApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AACFGLIST2 /* Build configuration list for PBXNativeTarget "ShqiponjaApp" */;
+			buildPhases = (
+				AABUILD01 /* Sources */,
+				AABUILD02 /* Resources */,
+				AABUILD03 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShqiponjaApp;
+			productName = ShqiponjaApp;
+			productReference = AAPROD001 /* ShqiponjaApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AAPROJECT /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					AATARGET1 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = AACFGLIST1 /* Build configuration list for PBXProject "ShqiponjaApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = sq;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				sq,
+				en,
+				Base,
+			);
+			mainGroup = AAROOT000;
+			productRefGroup = AAPRODGRP /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AATARGET1 /* ShqiponjaApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AABUILD02 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000024 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AABUILD01 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000002 /* ShqiponjaApp.swift in Sources */,
+				AA000004 /* ContentView.swift in Sources */,
+				AA000006 /* Theme.swift in Sources */,
+				AA000008 /* Investment.swift in Sources */,
+				AA000010 /* PublicFigure.swift in Sources */,
+				AA000012 /* Event.swift in Sources */,
+				AA000014 /* Components.swift in Sources */,
+				AA000016 /* HomeView.swift in Sources */,
+				AA000018 /* InvestmentsView.swift in Sources */,
+				AA000020 /* FiguresView.swift in Sources */,
+				AA000022 /* EventsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AACFG_DEBUG1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AACFG_RELEASE1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		AACFG_DEBUG2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ShqiponjaApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = al.shqiponja.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AACFG_RELEASE2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ShqiponjaApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = al.shqiponja.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AACFGLIST1 /* Build configuration list for PBXProject "ShqiponjaApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AACFG_DEBUG1 /* Debug */,
+				AACFG_RELEASE1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AACFGLIST2 /* Build configuration list for PBXNativeTarget "ShqiponjaApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AACFG_DEBUG2 /* Debug */,
+				AACFG_RELEASE2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = AAPROJECT /* Project object */;
+}
