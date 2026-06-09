@@ -1,54 +1,69 @@
 import Link from 'next/link';
 import { ArrowRight, TrendingUp, TrendingDown, Map, FileText, Shield, Eye, Zap } from 'lucide-react';
 import ScoreCard from '@/components/ScoreCard';
+import { connectDB } from '@/lib/db';
+import ArticleModel from '@/lib/models/Article';
+import EventModel from '@/lib/models/Event';
+import FigureModel from '@/lib/models/Figure';
+import { FIGURES_SEED } from '@/lib/figures-seed';
 import type { PublicFigure, Article, CalendarEvent } from '@/lib/types';
 
-async function getStats() {
+async function getHomeData() {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3000'}/api/stats`, { next: { revalidate: 60 } });
-    if (!res.ok) return { total: 0, totalValue: '—', contested: 0 };
-    return res.json();
-  } catch { return { total: 0, totalValue: '—', contested: 0 }; }
-}
+    await connectDB();
 
-async function getFeaturedInvestments(): Promise<Article[]> {
-  try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3000'}/api/articles?status=published&limit=3`, { next: { revalidate: 60 } });
-    if (!res.ok) return [];
-    const data = await res.json();
-    return (data.articles ?? []).filter((a: Article) => a.featured).slice(0, 3);
-  } catch { return []; }
-}
+    // Seed figures if empty
+    const figureCount = await FigureModel.countDocuments();
+    if (figureCount === 0) await FigureModel.insertMany(FIGURES_SEED);
 
-async function getTopFigures(): Promise<{ top: PublicFigure[]; bottom: PublicFigure[] }> {
-  try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3000'}/api/figures`, { next: { revalidate: 60 } });
-    if (!res.ok) return { top: [], bottom: [] };
-    const figures: PublicFigure[] = await res.json();
+    const [allArticles, allFigures, allEvents] = await Promise.all([
+      ArticleModel.find({ status: 'published' }).sort({ featured: -1, createdAt: -1 }).limit(50).lean(),
+      FigureModel.find().sort({ score: -1 }).lean(),
+      EventModel.find({ status: 'published' }).sort({ date: 1 }).lean(),
+    ]);
+
+    // Stats
+    const total = allArticles.length;
+    const contested = allArticles.filter((a: Record<string, unknown>) => a.isContro).length;
+    const totalValue = (() => {
+      let sum = 0;
+      for (const a of allArticles) {
+        const m = String((a as Record<string, unknown>).value ?? '').match(/[\d,.]+/);
+        if (m) { const n = parseFloat(m[0].replace(/,/g, '')); if (!isNaN(n)) sum += n; }
+      }
+      if (sum === 0) return '—';
+      return sum >= 1000 ? `€${(sum / 1000).toFixed(1)}B` : `€${sum.toFixed(0)}M`;
+    })();
+
+    const featured = allArticles.filter((a: Record<string, unknown>) => a.featured).slice(0, 3);
+    const topFigures = allFigures.slice(0, 3);
+    const bottomFigures = [...allFigures].sort((a, b) => (a as Record<string, number>).score - (b as Record<string, number>).score).slice(0, 3);
+    const now = new Date();
+    const upcomingEvents = allEvents.filter((e: Record<string, unknown>) => new Date(e.date as string) >= now).slice(0, 3);
+
     return {
-      top:    figures.slice(0, 3),
-      bottom: [...figures].sort((a, b) => a.score - b.score).slice(0, 3),
+      stats: { total, totalValue, contested },
+      featured: JSON.parse(JSON.stringify(featured)) as Article[],
+      topFigures: JSON.parse(JSON.stringify(topFigures)) as PublicFigure[],
+      bottomFigures: JSON.parse(JSON.stringify(bottomFigures)) as PublicFigure[],
+      upcomingEvents: JSON.parse(JSON.stringify(upcomingEvents)) as CalendarEvent[],
     };
-  } catch { return { top: [], bottom: [] }; }
+  } catch (err) {
+    console.error('[home] DB error:', err);
+    return {
+      stats: { total: 0, totalValue: '—', contested: 0 },
+      featured: [],
+      topFigures: [],
+      bottomFigures: [],
+      upcomingEvents: [],
+    };
+  }
 }
 
-async function getUpcomingEvents(): Promise<CalendarEvent[]> {
-  try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3000'}/api/events?status=published`, { next: { revalidate: 60 } });
-    if (!res.ok) return [];
-    return res.json();
-  } catch { return []; }
-}
+export const revalidate = 60;
 
 export default async function HomePage() {
-  const [stats, { top: topFigures, bottom: bottomFigures }, investments, events] = await Promise.all([
-    getStats(),
-    getTopFigures(),
-    getFeaturedInvestments(),
-    getUpcomingEvents(),
-  ]);
-
-  const upcomingEvents = events.filter((e: CalendarEvent) => new Date(e.date) >= new Date()).slice(0, 3);
+  const { stats, featured, topFigures, bottomFigures, upcomingEvents } = await getHomeData();
 
   return (
     <div>
@@ -61,7 +76,7 @@ export default async function HomePage() {
             <span className="text-red text-xs font-semibold tracking-widest uppercase">Platforma e Pavarur Shqiptare</span>
           </div>
 
-          <h1 className="font-serif text-4xl md:text-6xl font-black text-parchment leading-tight mb-4">
+          <h1 className="text-4xl md:text-6xl font-black text-parchment leading-tight mb-4" style={{ fontFamily: 'var(--font-serif)' }}>
             Transparencë për{' '}
             <span className="gradient-text">Shqipërinë</span>
           </h1>
@@ -82,7 +97,7 @@ export default async function HomePage() {
           </div>
 
           {/* Stats bar */}
-          <div className="inline-flex items-center gap-8 bg-ink/50 border border-border-dark rounded-2xl px-8 py-5">
+          <div className="inline-flex flex-wrap justify-center items-center gap-8 bg-ink/50 border border-border-dark rounded-2xl px-8 py-5">
             {[
               { n: stats.total, l: 'Projekte të Gjurmuara' },
               { n: stats.totalValue, l: 'Vlera Totale' },
@@ -98,27 +113,27 @@ export default async function HomePage() {
       </section>
 
       {/* Featured Investments */}
-      {investments.length > 0 && (
+      {featured.length > 0 && (
         <section className="page-container py-12">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="font-serif text-2xl font-bold text-ink">Investimet Kryesore</h2>
-              <p className="text-ink-muted text-sm mt-1">Projektet me vlerën më të lartë në gjurmues</p>
+              <h2 className="text-2xl font-bold text-ink mb-1" style={{ fontFamily: 'var(--font-serif)' }}>Investimet Kryesore</h2>
+              <p className="text-ink-muted text-sm">Projektet me vlerën më të lartë në gjurmues</p>
             </div>
             <Link href="/investments" className="text-red text-sm flex items-center gap-1 hover:underline">
               Të gjitha <ArrowRight size={14} />
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {investments.map((article) => (
-              <Link key={article.slug} href={`/project/${article.slug}`} className="block border border-border rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+            {featured.map((article) => (
+              <Link key={article.slug} href={`/project/${article.slug}`} className="block border border-border rounded-xl overflow-hidden hover:shadow-md transition-shadow bg-white">
                 <div className={`px-4 py-4 h-full ${article.isContro ? 'border-l-4 border-l-red' : article.isApproved ? 'border-l-4 border-l-green' : ''}`}>
                   <div className="flex justify-between items-start gap-2 mb-2">
-                    <h3 className="font-serif text-base font-bold text-ink leading-snug flex-1">{article.name}</h3>
+                    <h3 className="text-base font-bold text-ink leading-snug flex-1" style={{ fontFamily: 'var(--font-serif)' }}>{article.name}</h3>
                     <span className="font-mono text-xs bg-parchment-alt border border-border rounded px-1.5 py-0.5 flex-shrink-0">{article.value}</span>
                   </div>
                   <p className="text-xs text-ink-muted mb-3">{article.investor}</p>
-                  <p className="text-sm text-ink/75 leading-relaxed line-clamp-2 mb-3">{article.summaryEN}</p>
+                  <p className="text-sm text-ink leading-relaxed line-clamp-2 mb-3 opacity-75">{article.summaryEN}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {article.chips?.slice(0, 3).map((c, i) => (
                       <span key={i} className="text-xs px-2 py-0.5 rounded-full bg-parchment-alt text-ink-muted">{c.label}</span>
@@ -136,8 +151,8 @@ export default async function HomePage() {
         <div className="page-container">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="font-serif text-2xl font-bold text-ink">Renditja e Figurave Publike</h2>
-              <p className="text-ink-muted text-sm mt-1">Bazuar mbi veprimet e dokumentuara dhe verifikuara</p>
+              <h2 className="text-2xl font-bold text-ink mb-1" style={{ fontFamily: 'var(--font-serif)' }}>Renditja e Figurave Publike</h2>
+              <p className="text-ink-muted text-sm">Bazuar mbi veprimet e dokumentuara dhe verifikuara</p>
             </div>
             <Link href="/figures" className="text-red text-sm flex items-center gap-1 hover:underline">
               Renditja e plotë <ArrowRight size={14} />
@@ -152,12 +167,10 @@ export default async function HomePage() {
                 <span className="ml-auto text-xs text-ink-dim">Impakt pozitiv</span>
               </div>
               <div className="flex flex-col gap-2">
-                {topFigures.map((f, i) => (
-                  <ScoreCard key={f.figureId} figure={f} rank={i + 1} compact />
-                ))}
-                {topFigures.length === 0 && (
-                  <p className="text-center py-8 text-ink-dim text-sm italic">Duke ngarkuar figurat...</p>
-                )}
+                {topFigures.length > 0
+                  ? topFigures.map((f, i) => <ScoreCard key={f.figureId} figure={f} rank={i + 1} compact />)
+                  : <p className="text-center py-8 text-ink-dim text-sm italic">Duke ngarkuar figurat...</p>
+                }
               </div>
             </div>
 
@@ -168,12 +181,10 @@ export default async function HomePage() {
                 <span className="ml-auto text-xs text-ink-dim">Kanë nevojë për llogari</span>
               </div>
               <div className="flex flex-col gap-2">
-                {bottomFigures.map((f, i) => (
-                  <ScoreCard key={f.figureId} figure={f} rank={i + 1} compact />
-                ))}
-                {bottomFigures.length === 0 && (
-                  <p className="text-center py-8 text-ink-dim text-sm italic">Duke ngarkuar figurat...</p>
-                )}
+                {bottomFigures.length > 0
+                  ? bottomFigures.map((f, i) => <ScoreCard key={f.figureId} figure={f} rank={i + 1} compact />)
+                  : <p className="text-center py-8 text-ink-dim text-sm italic">Duke ngarkuar figurat...</p>
+                }
               </div>
             </div>
           </div>
@@ -185,30 +196,29 @@ export default async function HomePage() {
         <section className="page-container py-12">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="font-serif text-2xl font-bold text-ink">Ngjarjet e Ardhshme</h2>
-              <p className="text-ink-muted text-sm mt-1">Konferenca, tryeza dhe ngjarje civile</p>
+              <h2 className="text-2xl font-bold text-ink mb-1" style={{ fontFamily: 'var(--font-serif)' }}>Ngjarjet e Ardhshme</h2>
+              <p className="text-ink-muted text-sm">Konferenca, tryeza dhe ngjarje civile</p>
             </div>
             <Link href="/events" className="text-red text-sm flex items-center gap-1 hover:underline">
               Të gjitha ngjarjet <ArrowRight size={14} />
             </Link>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {upcomingEvents.map((ev) => {
               const d = new Date(ev.date);
               return (
-                <Link key={ev._id} href={`/events/${ev.slug}`} className="block border border-border rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+                <Link key={ev._id} href={`/events/${ev.slug}`} className="block border border-border rounded-xl overflow-hidden hover:shadow-md transition-shadow bg-white">
                   <div className="flex">
                     <div className="bg-ink text-parchment w-20 flex-shrink-0 flex flex-col items-center justify-center py-4">
                       <span className="text-xs font-bold uppercase tracking-wider text-ink-dim">
                         {d.toLocaleString('sq-AL', { month: 'short' })}
                       </span>
-                      <span className="font-serif text-3xl font-black leading-none mt-1">{d.getDate()}</span>
+                      <span className="text-3xl font-black leading-none mt-1" style={{ fontFamily: 'var(--font-serif)' }}>{d.getDate()}</span>
                     </div>
                     <div className="p-4 flex-1 min-w-0">
-                      <h3 className="font-serif text-base font-bold text-ink leading-snug mb-1 line-clamp-2">{ev.title}</h3>
+                      <h3 className="text-base font-bold text-ink leading-snug mb-1 line-clamp-2" style={{ fontFamily: 'var(--font-serif)' }}>{ev.title}</h3>
                       <p className="text-xs text-ink-muted mb-2">{ev.location}</p>
-                      <p className="text-sm text-ink/70 line-clamp-2">{ev.description}</p>
+                      <p className="text-sm text-ink line-clamp-2 opacity-70">{ev.description}</p>
                     </div>
                   </div>
                 </Link>
@@ -222,7 +232,7 @@ export default async function HomePage() {
       <section className="border-t border-border bg-parchment-alt/50 py-16">
         <div className="page-container">
           <div className="text-center mb-10">
-            <h2 className="font-serif text-3xl font-black text-ink mb-2">Si Funksionon Shqiponja</h2>
+            <h2 className="text-3xl font-black text-ink mb-2" style={{ fontFamily: 'var(--font-serif)' }}>Si Funksionon Shqiponja</h2>
             <p className="text-ink-muted text-base">Transparent. Nga komuniteti. Verifikuar në mënyrë të pavarur.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -249,10 +259,9 @@ export default async function HomePage() {
           <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(#2a2a28 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
           <div className="relative">
             <Map className="text-red mx-auto mb-3" size={32} />
-            <h2 className="font-serif text-3xl font-black text-parchment mb-3">Shiko Hartën e Investimeve</h2>
+            <h2 className="text-3xl font-black text-parchment mb-3" style={{ fontFamily: 'var(--font-serif)' }}>Shiko Hartën e Investimeve</h2>
             <p className="text-ink-dim text-base mb-6 max-w-md mx-auto">
-              Shiko investimet dhe ngjarjet e gjurmuara drejtpërdrejt mbi
-              hartën interaktive të Shqipërisë.
+              Shiko investimet dhe ngjarjet e gjurmuara drejtpërdrejt mbi hartën interaktive të Shqipërisë.
             </p>
             <Link href="/investments" className="btn-primary inline-flex px-8 py-3 text-base">
               Hap Gjurmusin me Hartë
@@ -266,7 +275,7 @@ export default async function HomePage() {
         <div className="border border-border rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 bg-red/5">
           <div>
             <Zap className="text-red mb-2" size={24} />
-            <h2 className="font-serif text-xl font-black text-ink mb-1">Di diçka që ne nuk e dimë?</h2>
+            <h2 className="text-xl font-black text-ink mb-1" style={{ fontFamily: 'var(--font-serif)' }}>Di diçka që ne nuk e dimë?</h2>
             <p className="text-ink-muted text-sm max-w-md">
               Ndihmoni të mbajmë llogaridhënie figurat publike shqiptare.
               Dërgoni dëshmi, raportoni veprime dhe lëreni komunitetin të vendosë.
