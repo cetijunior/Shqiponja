@@ -11,6 +11,7 @@ export default function SubmitPage() {
   const [step, setStep] = useState<Step>(1);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [form, setForm] = useState({
     figureName: '', figureTitle: '', category: '' as Category | '',
     actionTitle: '', actionDescription: '', impact: '' as ImpactType | '',
@@ -26,11 +27,21 @@ export default function SubmitPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    setSubmitError('');
     try {
-      await fetch('/api/submissions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
+      const { agree: _, ...payload } = form;
+      const res = await fetch('/api/submissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error('Server error');
       setSubmitted(true);
-    } catch { /* show success anyway — don't block UX */ setSubmitted(true); }
-    finally { setSubmitting(false); }
+    } catch {
+      setSubmitError('Ndodhi një gabim gjatë dërgimit. Ju lutemi provoni përsëri.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -171,6 +182,13 @@ export default function SubmitPage() {
               <input type="checkbox" checked={form.agree} onChange={e => update('agree', e.target.checked)} className="mt-1 accent-red" />
               <span className="text-ink-muted text-sm">Konfirmoj se ky raport është faktik dhe dërgohet me mirëbesim për të nxitur llogaridhënien në Shqipëri.</span>
             </label>
+
+            {submitError && (
+              <div className="bg-red/10 border border-red/30 rounded-xl p-3 flex items-center gap-2 text-red text-sm">
+                <AlertTriangle size={15} className="flex-shrink-0" />
+                {submitError}
+              </div>
+            )}
 
             <div className="flex gap-3">
               <button type="button" onClick={() => setStep(2)} className="btn-secondary">← Prapa</button>
