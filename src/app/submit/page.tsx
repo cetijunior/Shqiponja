@@ -20,9 +20,15 @@ export default function SubmitPage() {
 
   const update = (k: string, v: string | boolean) => setForm(prev => ({ ...prev, [k]: v }));
 
-  const canNext1 = form.figureName.trim().length > 2 && form.figureTitle.trim().length > 2 && form.category !== '';
-  const canNext2 = form.actionTitle.trim().length > 5 && form.actionDescription.trim().length > 20 && form.impact !== '';
+  const canNext1 = form.figureName.trim().length > 0 && form.figureTitle.trim().length > 0 && form.category !== '';
+  const canNext2 = form.actionTitle.trim().length > 0 && form.actionDescription.trim().length > 0 && form.impact !== '';
   const canSubmit = form.agree;
+
+  const step2Missing = [
+    !form.actionTitle.trim() && 'Titulli i veprimit',
+    !form.actionDescription.trim() && 'Përshkrimi i plotë',
+    !form.impact && 'Impakti (Pozitiv / Negativ / I Përzier)',
+  ].filter(Boolean) as string[];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -110,6 +116,23 @@ export default function SubmitPage() {
                 {CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.icon} {c.label}</option>)}
               </select>
             </div>
+            {!canNext1 && (form.figureName || form.figureTitle || form.category) && (
+              <div className="bg-parchment-alt border border-border rounded-xl px-4 py-3">
+                <p className="text-xs font-semibold text-ink-muted mb-1.5">Plotëso këto fusha:</p>
+                <ul className="space-y-1">
+                  {[
+                    !form.figureName.trim() && 'Emri i plotë',
+                    !form.figureTitle.trim() && 'Titulli / Roli',
+                    !form.category && 'Kategoria',
+                  ].filter(Boolean).map(m => (
+                    <li key={String(m)} className="text-xs text-ink-dim flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-red flex-shrink-0" />
+                      {String(m)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <button type="button" onClick={() => setStep(2)} disabled={!canNext1} className="w-full btn-primary py-3 disabled:opacity-40 disabled:cursor-not-allowed">
               Tjetër: Çfarë ndodhi? →
             </button>
@@ -144,6 +167,20 @@ export default function SubmitPage() {
               <input type="text" value={form.source} onChange={e => update('source', e.target.value)} placeholder="URL lajmi, dokument zyrtar..." className={inputCls} />
               <p className="text-ink-dim text-xs mt-1">Raportet me burime kanë përparësi në verifikim.</p>
             </div>
+            {step2Missing.length > 0 && (
+              <div className="bg-parchment-alt border border-border rounded-xl px-4 py-3">
+                <p className="text-xs font-semibold text-ink-muted mb-1.5">Plotëso këto fusha:</p>
+                <ul className="space-y-1">
+                  {step2Missing.map(m => (
+                    <li key={m} className="text-xs text-ink-dim flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-red flex-shrink-0" />
+                      {m}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             <div className="flex gap-3">
               <button type="button" onClick={() => setStep(1)} className="btn-secondary">← Prapa</button>
               <button type="button" onClick={() => setStep(3)} disabled={!canNext2} className="flex-1 btn-primary disabled:opacity-40 disabled:cursor-not-allowed">Tjetër: Kontrollo →</button>
