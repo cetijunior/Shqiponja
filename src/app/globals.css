@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap');
+@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #F5F2EB;
+    --bg-alt: #EDEAE2;
+    --ink: #1A1A18;
+    --ink-muted: #6B6558;
+    --ink-dim: #9A9488;
+    --border: #D4D0C6;
+    --border-dark: #2a2a28;
+    --red: #C8392B;
+    --red-dark: #a52d22;
+    --green: #2D6A4F;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg-alt); }
+  ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+}
+
+@layer components {
+  .font-serif { font-family: var(--font-serif) !important; }
+  .font-mono  { font-family: var(--font-mono) !important; }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-red text-white font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200 hover:bg-red-dark text-sm;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-white/10 text-ink font-semibold px-5 py-2.5 rounded-lg border border-border transition-colors duration-200 hover:bg-parchment-alt text-sm;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 bg-ink text-parchment font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200 hover:bg-opacity-80 text-sm;
+  }
+
+  .card-base {
+    @apply bg-white border border-border rounded-xl p-5 transition-shadow hover:shadow-md;
+  }
+
+  .chip {
+    @apply inline-block px-3 py-1 rounded-full text-xs border border-border bg-parchment text-ink-muted cursor-pointer whitespace-nowrap transition-all;
+  }
+
+  .chip:hover { @apply bg-parchment-alt; }
+  .chip.active { @apply bg-ink text-parchment border-ink; }
+
+  .badge {
+    @apply text-xs px-2.5 py-0.5 rounded-full font-medium;
+  }
+
+  .badge-contro  { @apply bg-red/10 text-red border border-red/20; }
+  .badge-approved { @apply bg-green/10 text-green border border-green/20; }
+  .badge-tourism  { @apply bg-emerald-50 text-emerald-700; }
+  .badge-infra    { @apply bg-blue-50 text-blue-700; }
+  .badge-strategic{ @apply bg-amber-50 text-amber-700; }
+  .badge-region   { @apply bg-parchment-alt text-ink-muted; }
+
+  .section-label {
+    @apply px-4 py-2 text-xs tracking-widest uppercase text-ink-dim font-semibold border-b border-border bg-parchment-alt;
+  }
+
+  .score-bar-track {
+    @apply w-full h-1.5 rounded-full bg-ink/10 overflow-hidden;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #C8392B, #e06050);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Leaflet popup font fix */
+  .leaflet-popup-content {
+    font-family: var(--font-sans) !important;
+    font-size: 13px !important;
+    margin: 10px 14px !important;
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.spin { animation: spin 1s linear infinite; }
